@@ -1,45 +1,28 @@
-# E-Commerce App
+# MCP-Server
 
-A full-stack e-commerce application built with React frontend and Hono API backend.
+This project is a serverless Project Planner MCP backend built with Cloudflare Workers and TypeScript. It allows AI agents to create and manage projects and todos using MCP tools, with data stored in Cloudflare KV. The API supports full CRUD operations, input validation with Zod, and provides endpoints for MCP and SSE communication.
 
-## Project Structure
+## About
 
-```
-.
-├── backend/          # Hono API server
-│   ├── src/
-│   │   └── index.ts  # API routes and server setup
-│   ├── package.json
-│   └── tsconfig.json
-├── frontend/         # React application
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── package.json
-│   └── vite.config.ts
-└── README.md
-```
+This project is a serverless Project Planner MCP backend built with Cloudflare Workers and TypeScript. It allows AI agents to create and manage projects and todos using MCP tools, with data stored in Cloudflare KV. The API supports full CRUD operations, input validation with Zod, and provides endpoints for MCP and SSE communication.
 
 ## Features
 
-- **Product Catalog**: Browse products with filtering by category
-- **Product Details**: View detailed product information
-- **Shopping Cart**: Add, update, and remove items from cart
-- **RESTful API**: Clean API endpoints for products and cart management
+- **Project Management**: Create, read, update, and delete projects
+- **Todo Management**: Create, read, update, and delete todos within projects
+- **MCP Protocol**: Full support for MCP (Model Context Protocol) tools and resources
+- **SSE Endpoints**: Server-Sent Events for real-time updates
+- **Input Validation**: Zod schemas for type-safe input validation
+- **Cloudflare KV**: Serverless data storage
+- **TypeScript**: Fully typed codebase
 
 ## Tech Stack
 
-### Backend
-- **Hono**: Fast web framework for the Edge
+- **Cloudflare Workers**: Serverless runtime
 - **TypeScript**: Type-safe development
-
-### Frontend
-- **React**: UI library
-- **React Router**: Client-side routing
-- **Vite**: Fast build tool and dev server
-- **TypeScript**: Type-safe development
+- **Zod**: Schema validation
+- **Model Context Protocol**: AI agent integration
+- **Cloudflare KV**: Data storage
 
 ## Getting Started
 
@@ -47,89 +30,55 @@ A full-stack e-commerce application built with React frontend and Hono API backe
 
 - Node.js (v18 or higher)
 - npm or yarn
+- Cloudflare account (for deployment)
 
-### Backend Setup
+### Installation
 
-1. Navigate to the backend directory:
-```bash
-cd backend
-```
-
-2. Install dependencies:
+1. Install dependencies:
 ```bash
 npm install
 ```
+
+2. Configure your Cloudflare KV namespace in `wrangler.jsonc`
 
 3. Start the development server:
 ```bash
 npm run dev
 ```
 
-The API will be running on `http://localhost:3000`
+### Deploy
 
-### Frontend Setup
-
-1. Navigate to the frontend directory:
+Deploy to Cloudflare Workers:
 ```bash
-cd frontend
+npm run deploy
 ```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start the development server:
-```bash
-npm run dev
-```
-
-The frontend will be running on `http://localhost:5173`
 
 ## API Endpoints
 
-### Products
-- `GET /api/products` - Get all products (optional query: `?category=Electronics`)
-- `GET /api/products/:id` - Get product by ID
-- `POST /api/products` - Create a new product
+### MCP Tools
 
-### Cart
-- `GET /api/cart/:userId` - Get user's cart
-- `POST /api/cart/:userId` - Add item to cart
-- `PUT /api/cart/:userId/:productId` - Update cart item quantity
-- `DELETE /api/cart/:userId/:productId` - Remove item from cart
+- `list_tools` - List available MCP tools
+- `create_project` - Create a new project
+- `get_project` - Get project details
+- `list_projects` - List all projects
+- `update_project` - Update project details
+- `delete_project` - Delete a project
+- `create_todo` - Create a new todo
+- `get_todo` - Get todo details
+- `list_todos` - List all todos for a project
+- `update_todo` - Update todo details
+- `delete_todo` - Delete a todo
 
 ## Development
 
-### Backend
 ```bash
-cd backend
-npm run dev      # Start dev server with hot reload
-npm run build    # Build for production
-npm start        # Run production build
-```
-
-### Frontend
-```bash
-cd frontend
 npm run dev      # Start dev server
-npm run build    # Build for production
-npm run preview  # Preview production build
+npm run deploy   # Deploy to Cloudflare
+npm run format   # Format code with Biome
+npm run lint:fix # Fix linting issues
+npm run type-check # Type check without emit
 ```
 
-## Notes
+## License
 
-- The backend uses in-memory storage for products and cart. For production, you should integrate with a database.
-- User authentication is not implemented. Currently using a hardcoded `userId` ('user1').
-- Replace placeholder images with actual product images.
-
-## Future Enhancements
-
-- User authentication and authorization
-- Database integration (PostgreSQL, MySQL, or MongoDB)
-- Payment processing integration
-- Order management system
-- Product search functionality
-- User reviews and ratings
-- Admin dashboard
-- Image upload functionality
+MIT
